@@ -58,15 +58,15 @@ lexer = lex.lex()
 # Lecture du fichier et tokenisation
 # -------------------------------------------------------
 def read_file(filename):
-    with open(filename, 'r') as file:
+    with open(filename, 'r', encoding='utf-8') as file:
         return file.read()
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
-        print("Error: missing file argument")
-        sys.exit(1)
-
-    filename = sys.argv[1]
+        print("Warning: no file argument provided, defaulting to 'test1.txt'")
+        filename = 'test1.txt'
+    else:
+        filename = sys.argv[1]
     prog = read_file(filename)
     print("Programme lu :")
     print(prog)

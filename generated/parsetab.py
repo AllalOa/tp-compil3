@@ -31,5 +31,5 @@ _lr_productions = [
   ('expression -> expression ADD_OP expression','expression',3,'p_expression_op','parser1.py',35),
   ('expression -> expression MUL_OP expression','expression',3,'p_expression_op','parser1.py',36),
   ('expression -> LPAREN expression RPAREN','expression',3,'p_expression_paren','parser1.py',41),
-  ('expression -> ADD_OP expression','expression',2,'p_expression_uminus','parser1.py',46),
+  ('expression -> ADD_OP expression','expression',2,'p_expression_uminus','parser1.py',47),
 ]

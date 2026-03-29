@@ -2,7 +2,7 @@ import ply.yacc as yacc
 import sys
 import os
 
-from lex import tokens  # Modifié "from lex import tokens" en "from tp02 import tokens" pour correspondre au fichier tp02.py
+from lex import tokens  # Modifié "from lex import tokens" en "from lex import tokens" pour correspondre au fichier tp02.py
 
 # -------------------------------------------------------
 # Priorités (exercice 3 : UMINUS ajouté)
@@ -38,6 +38,7 @@ def p_expression_op(p):
 
 # Exercice 1 : parenthèses
 def p_expression_paren(p):
+
     '''expression : LPAREN expression RPAREN'''
     p[0] = p[2]
 
@@ -50,8 +51,10 @@ def p_expression_uminus(p):
         p[0] = p[2]
 
 def p_error(p):
-    print("Syntax error in line %d" % p.lineno)
-    yacc.errok()
+    if p:
+        print("Syntax error in line %d" % p.lineno)
+    else:
+        print("Syntax error at end of input")
 
 # -------------------------------------------------------
 # Construction du parser
@@ -60,15 +63,15 @@ os.makedirs('generated', exist_ok=True)
 yacc.yacc(outputdir='generated')
 
 def read_file(filename):
-    with open(filename, 'r') as f:
+    with open(filename, 'r', encoding='utf-8') as f:
         return f.read()
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
-        print("Error: missing file argument")
-        sys.exit(1)
-
-    filename = sys.argv[1]
+        print("Warning: no file argument provided, defaulting to 'test1.txt'")
+        filename = 'test1.txt'
+    else:
+        filename = sys.argv[1]
     prog = read_file(filename)
     print("Programme lu :", prog)
 
